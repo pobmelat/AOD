@@ -16,7 +16,7 @@ struct ClockScreen: View {
 
     var body: some View {
         GeometryReader { geometry in
-            TimelineView(.periodic(from: .now, by: 15)) { timeline in
+            TimelineView(.periodic(from: .now, by: 1)) { timeline in
                 let windows = activeWindows
                 ZStack {
                     Color.black
