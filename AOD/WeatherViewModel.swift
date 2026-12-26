@@ -5,6 +5,7 @@ import Foundation
 final class WeatherViewModel: NSObject, ObservableObject, @preconcurrency CLLocationManagerDelegate {
     @Published private(set) var temperatureCelsius: Int?
     @Published private(set) var message = "Temperatura no disponible"
+    @Published private(set) var authorizationStatus: CLAuthorizationStatus = .notDetermined
 
     private let locationManager = CLLocationManager()
     private var isRequestingLocation = false
@@ -13,15 +14,16 @@ final class WeatherViewModel: NSObject, ObservableObject, @preconcurrency CLLoca
         super.init()
         locationManager.delegate = self
         locationManager.desiredAccuracy = kCLLocationAccuracyThreeKilometers
+        authorizationStatus = locationManager.authorizationStatus
     }
 
     func refresh() {
-        switch locationManager.authorizationStatus {
+        authorizationStatus = locationManager.authorizationStatus
+        switch authorizationStatus {
         case .authorizedAlways, .authorizedWhenInUse:
             requestLocation()
         case .notDetermined:
-            message = "Permite la ubicación para ver el tiempo"
-            locationManager.requestWhenInUseAuthorization()
+            message = "Permite la ubicación desde Ajustes"
         case .denied, .restricted:
             message = "Ubicación desactivada"
         @unknown default:
@@ -29,8 +31,14 @@ final class WeatherViewModel: NSObject, ObservableObject, @preconcurrency CLLoca
         }
     }
 
+    func requestPermission() {
+        guard authorizationStatus == .notDetermined else { return }
+        locationManager.requestWhenInUseAuthorization()
+    }
+
     func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
-        switch manager.authorizationStatus {
+        authorizationStatus = manager.authorizationStatus
+        switch authorizationStatus {
         case .authorizedAlways, .authorizedWhenInUse:
             requestLocation()
         case .denied, .restricted:
