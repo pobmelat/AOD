@@ -10,9 +10,9 @@ enum ClockStyle: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .digital: "Digital"
-        case .analog: "Analógico"
-        case .both: "Ambos"
+        case .digital: AODLocalization.string("clockStyle.digital")
+        case .analog: AODLocalization.string("clockStyle.analog")
+        case .both: AODLocalization.string("clockStyle.both")
         }
     }
 }
@@ -115,7 +115,7 @@ struct ClockScreen: View {
                             .weekday(.abbreviated)
                             .day()
                             .month(.abbreviated)
-                            .locale(Locale(identifier: "es_ES"))
+                            .locale(AODLocalization.locale)
                     )
                 )
                 .lineLimit(1)
@@ -135,7 +135,7 @@ struct ClockScreen: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Ajustes del reloj")
+                .accessibilityLabel(AODLocalization.string("settings.title"))
             }
             .font(.system(size: max(12, headerFontSize), weight: .regular, design: .rounded))
             .foregroundStyle(clockColor.opacity(0.82))
@@ -205,7 +205,7 @@ struct ClockScreen: View {
                 Text("\(temperature)°")
                     .font(.system(size: 24, weight: .regular, design: .rounded).monospacedDigit())
             } else {
-                Text(weather.message)
+                Text(weather.localizedMessage)
                     .font(.system(size: 12, weight: .regular, design: .rounded))
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)

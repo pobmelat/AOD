@@ -7,9 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1E935EAF478D6F6257DB5E0D /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = F0792D777E4879FA16D3F0B1 /* Localizable.strings */; };
+		30312A625D6A5FFFB09FDD71 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 97100A5C3E7CF9606CB60333 /* InfoPlist.strings */; };
 		5550C5ED8393AF11CCDCBBBB /* ClockSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0CFF271822EA8BAB364BCC /* ClockSettingsView.swift */; };
 		5DB4EA94F006780EB7B673A2 /* AODApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B385A37BE02E1736FD9EFE4 /* AODApp.swift */; };
 		719D4F054ECF15C12DBACD4F /* ClockScheduleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 227913FA5886D81C69B3A7F5 /* ClockScheduleTests.swift */; };
+		AC9ED61997AEEC54E50E7AF0 /* LocalizationAndWeatherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B1A7DEC549DDB4207B41D77 /* LocalizationAndWeatherTests.swift */; };
 		B0033DEB4DABF0417EFE11D5 /* ClockSchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFE8D18D63B477023551171D /* ClockSchedule.swift */; };
 		C74E6397B8CF38AB126D1A5E /* WeatherViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1339E2F7D610FAF017C9E71C /* WeatherViewModel.swift */; };
 		EEBD53620941D6EA02D59181 /* ClockScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC27E9492D7225082C01AA7B /* ClockScreen.swift */; };
@@ -29,12 +32,19 @@
 		0A0CFF271822EA8BAB364BCC /* ClockSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockSettingsView.swift; sourceTree = "<group>"; };
 		1339E2F7D610FAF017C9E71C /* WeatherViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherViewModel.swift; sourceTree = "<group>"; };
 		227913FA5886D81C69B3A7F5 /* ClockScheduleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockScheduleTests.swift; sourceTree = "<group>"; };
+		2B8C1F855A3D8769DCCEE8B3 /* eu */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = eu; path = eu.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		7741A18413D4301AEB855350 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		7B385A37BE02E1736FD9EFE4 /* AODApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AODApp.swift; sourceTree = "<group>"; };
+		8B1A7DEC549DDB4207B41D77 /* LocalizationAndWeatherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizationAndWeatherTests.swift; sourceTree = "<group>"; };
 		AFE8D18D63B477023551171D /* ClockSchedule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockSchedule.swift; sourceTree = "<group>"; };
+		B6579D612E62B489AE5860B4 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		BC27E9492D7225082C01AA7B /* ClockScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockScreen.swift; sourceTree = "<group>"; };
 		C2E400BBA898B438E43044CB /* AODTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = AODTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		D10E0F2FEC11E8C6643B0625 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		D23CBE20733AA2808AC46B5F /* AOD.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = AOD.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D321EEABE1A4246FF28D75F1 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
+		E6F4A911C0136CD5B2758772 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		E7537428B99FA1BA23A92699 /* eu */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = eu; path = eu.lproj/Localizable.strings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -56,6 +66,8 @@
 				0A0CFF271822EA8BAB364BCC /* ClockSettingsView.swift */,
 				D10E0F2FEC11E8C6643B0625 /* Info.plist */,
 				1339E2F7D610FAF017C9E71C /* WeatherViewModel.swift */,
+				97100A5C3E7CF9606CB60333 /* InfoPlist.strings */,
+				F0792D777E4879FA16D3F0B1 /* Localizable.strings */,
 			);
 			path = AOD;
 			sourceTree = "<group>";
@@ -64,6 +76,7 @@
 			isa = PBXGroup;
 			children = (
 				227913FA5886D81C69B3A7F5 /* ClockScheduleTests.swift */,
+				8B1A7DEC549DDB4207B41D77 /* LocalizationAndWeatherTests.swift */,
 			);
 			path = AODTests;
 			sourceTree = "<group>";
@@ -103,6 +116,7 @@
 			buildConfigurationList = E0E810AC5D63DF8F1BD4A49A /* Build configuration list for PBXNativeTarget "AOD" */;
 			buildPhases = (
 				6F0EE608226685C923F6621F /* Sources */,
+				4EE98FA632F38780F18440C6 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -132,6 +146,8 @@
 			knownRegions = (
 				Base,
 				en,
+				es,
+				eu,
 			);
 			mainGroup = EA929BC08FB8801A378EEF97;
 			minimizedProjectReferenceProxies = 1;
@@ -145,6 +161,18 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4EE98FA632F38780F18440C6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				30312A625D6A5FFFB09FDD71 /* InfoPlist.strings in Resources */,
+				1E935EAF478D6F6257DB5E0D /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		6F0EE608226685C923F6621F /* Sources */ = {
@@ -164,6 +192,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				719D4F054ECF15C12DBACD4F /* ClockScheduleTests.swift in Sources */,
+				AC9ED61997AEEC54E50E7AF0 /* LocalizationAndWeatherTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -176,6 +205,29 @@
 			targetProxy = 69F97E7C4A38FFFFDFC038F5 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		97100A5C3E7CF9606CB60333 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				7741A18413D4301AEB855350 /* en */,
+				B6579D612E62B489AE5860B4 /* es */,
+				2B8C1F855A3D8769DCCEE8B3 /* eu */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		F0792D777E4879FA16D3F0B1 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				E6F4A911C0136CD5B2758772 /* en */,
+				D321EEABE1A4246FF28D75F1 /* es */,
+				E7537428B99FA1BA23A92699 /* eu */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		03F5BA73FCB362D61B94A2AE /* Release */ = {

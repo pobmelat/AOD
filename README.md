@@ -12,15 +12,15 @@ Fuera de los periodos configurados, la app muestra negro puro. Mantiene desactiv
 1. Genera el proyecto: `xcodegen generate`
 2. Abre `AOD.xcodeproj`.
 3. Selecciona tu iPhone y un equipo de firma en **Signing & Capabilities**.
-4. Ejecuta la app. En **Ajustes > Tiempo y ubicación**, pulsa **Permitir ubicación** para mostrar la temperatura; si el permiso ya se denegó, usa **Abrir Ajustes de iOS**.
+4. Ejecuta la app. En **Ajustes > Tiempo y ubicación**, elige usar tu ubicación (solicita permiso al pulsar **Permitir ubicación**) o busca una ciudad manualmente. Si el permiso de ubicación ya se denegó, usa **Abrir Ajustes de iOS**.
 
-El proyecto apunta a iOS 17 o posterior y admite orientación horizontal. La temperatura se obtiene de Open‑Meteo con coordenadas aproximadas (redondeadas a dos decimales); requiere conexión y permiso de ubicación.
+El proyecto apunta a iOS 17 o posterior. La interfaz está disponible en español, euskera e inglés; puedes elegir uno de esos idiomas o seguir el idioma del sistema desde los ajustes de la app. La temperatura se obtiene de Open‑Meteo con coordenadas aproximadas (redondeadas a dos decimales); requiere conexión y permiso de ubicación o una ciudad elegida manualmente. El simulador utiliza la red y el proxy configurados en macOS.
 
 ## Abrir al conectar el cargador
 
 En **Atajos > Automatización personal**, crea una automatización para **Cargador > Se conecta** y añade la acción **Abrir app > AOD**. Si iOS pide confirmación, selecciona **Ejecutar inmediatamente**. La automatización no puede desbloquear el iPhone ni abrir la app si iOS exige autenticación.
 
-Cuando la app esté abierta, toca la pantalla negra para cambiar los horarios. En Ajustes puedes elegir reloj digital, analógico o ambos, y usar **Probar** para ver el diseño fuera del horario. El botón de ajustes también aparece durante los tramos activos.
+Cuando la app esté abierta, toca la pantalla negra para cambiar los horarios. En Ajustes puedes elegir reloj digital, analógico o ambos, bloquear la pantalla en horizontal o activar el giro automático, y usar **Probar** para ver el diseño fuera del horario. El botón de ajustes también aparece durante los tramos activos.
 
 ## Pruebas
 

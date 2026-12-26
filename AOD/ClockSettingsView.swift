@@ -11,8 +11,11 @@ struct ClockSettingsView: View {
     @AppStorage("windowTwoStart") private var windowTwoStart = 330
     @AppStorage("windowTwoEnd") private var windowTwoEnd = 420
     @AppStorage("clockStyle") private var clockStyleRawValue = ClockStyle.digital.rawValue
+    @AppStorage("autoRotation") private var autoRotation = false
+    @AppStorage("appLanguage") private var appLanguage = "system"
     @ObservedObject var weather: WeatherViewModel
     let onPreview: () -> Void
+    @State private var cityQuery = ""
 
     private let accent = Color(red: 0.62, green: 0.08, blue: 0.055)
 
@@ -20,7 +23,7 @@ struct ClockSettingsView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 HStack {
-                    Text("AOD · Ajustes")
+                    Text(AODLocalization.string("settings.title"))
                         .font(.system(size: 25, weight: .medium, design: .rounded))
                         .foregroundStyle(accent)
 
@@ -29,12 +32,12 @@ struct ClockSettingsView: View {
                     Button {
                         onPreview()
                     } label: {
-                        Label("Probar", systemImage: "eye")
+                        Label(AODLocalization.string("settings.preview"), systemImage: "eye")
                     }
                     .font(.system(size: 16, weight: .medium))
                     .foregroundStyle(accent)
 
-                    Button("Listo") {
+                    Button(AODLocalization.string("settings.done")) {
                         dismiss()
                     }
                     .font(.system(size: 17, weight: .medium))
@@ -42,11 +45,26 @@ struct ClockSettingsView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Estilo del reloj")
+                    Text(AODLocalization.string("language.title"))
                         .font(.system(size: 15, weight: .medium, design: .rounded))
                         .foregroundStyle(.white.opacity(0.72))
 
-                    Picker("Estilo del reloj", selection: $clockStyleRawValue) {
+                    Picker(AODLocalization.string("language.title"), selection: $appLanguage) {
+                        Text(AODLocalization.string("language.system")).tag("system")
+                        Text(AODLocalization.string("language.spanish")).tag("es")
+                        Text(AODLocalization.string("language.basque")).tag("eu")
+                        Text(AODLocalization.string("language.english")).tag("en")
+                    }
+                    .pickerStyle(.segmented)
+                    .tint(accent)
+                }
+
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(AODLocalization.string("settings.clockStyle"))
+                        .font(.system(size: 15, weight: .medium, design: .rounded))
+                        .foregroundStyle(.white.opacity(0.72))
+
+                    Picker(AODLocalization.string("settings.clockStyle"), selection: $clockStyleRawValue) {
                         ForEach(ClockStyle.allCases) { style in
                             Text(style.title).tag(style.rawValue)
                         }
@@ -55,35 +73,84 @@ struct ClockSettingsView: View {
                     .tint(accent)
                 }
 
-                Text("Probar abre el reloj a su tamaño real, aunque el horario esté fuera de tramo. Toca el engranaje para volver a los ajustes.")
+                Text(AODLocalization.string("settings.previewHelp"))
                     .font(.system(size: 13, design: .rounded))
                     .foregroundStyle(.white.opacity(0.54))
 
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Tiempo y ubicación")
+                    Text(AODLocalization.string("orientation.title"))
                         .font(.system(size: 15, weight: .medium, design: .rounded))
                         .foregroundStyle(.white.opacity(0.72))
 
-                    Text(weather.temperatureCelsius.map { "Temperatura actual: \($0)°C" } ?? weather.message)
+                    Picker(
+                        AODLocalization.string("orientation.title"),
+                        selection: Binding(
+                            get: { autoRotation },
+                            set: { value in
+                                autoRotation = value
+                                OrientationController.setAutomaticRotation(value)
+                            }
+                        )
+                    ) {
+                        Text(AODLocalization.string("orientation.landscape")).tag(false)
+                        Text(AODLocalization.string("orientation.automatic")).tag(true)
+                    }
+                    .pickerStyle(.segmented)
+                    .tint(accent)
+                }
+
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(AODLocalization.string("weather.title"))
+                        .font(.system(size: 15, weight: .medium, design: .rounded))
+                        .foregroundStyle(.white.opacity(0.72))
+
+                    Picker(
+                        AODLocalization.string("weather.locationMode"),
+                        selection: Binding(
+                            get: { weather.usesManualLocation },
+                            set: { weather.setUsesManualLocation($0) }
+                        )
+                    ) {
+                        Text(AODLocalization.string("weather.myLocation")).tag(false)
+                        Text(AODLocalization.string("weather.chooseCity")).tag(true)
+                    }
+                    .pickerStyle(.segmented)
+                    .tint(accent)
+
+                    Text(temperatureStatus)
                         .font(.system(size: 14, design: .rounded))
                         .foregroundStyle(.white.opacity(0.58))
 
-                    locationPermissionControl
+                    if weather.usesManualLocation, let selectedCity = weather.selectedCity {
+                        Text(selectedCity.displayName)
+                            .font(.system(size: 13, design: .rounded))
+                            .foregroundStyle(.white.opacity(0.46))
+                    }
 
-                    Text("La ubicación aproximada se usa solo para consultar la temperatura local.")
+                    if weather.usesManualLocation {
+                        citySearchControls
+                    } else {
+                        locationPermissionControl
+                    }
+
+                    Text(
+                        AODLocalization.string(
+                            weather.usesManualLocation ? "weather.manualPrivacyNote" : "weather.privacyNote"
+                        )
+                    )
                         .font(.system(size: 12, design: .rounded))
                         .foregroundStyle(.white.opacity(0.42))
                 }
 
                 ScheduleIntervalEditor(
-                    title: "Primer tramo",
+                    title: AODLocalization.string("schedule.first"),
                     isEnabled: $windowOneEnabled,
                     startMinute: $windowOneStart,
                     endMinute: $windowOneEnd
                 )
 
                 ScheduleIntervalEditor(
-                    title: "Segundo tramo",
+                    title: AODLocalization.string("schedule.second"),
                     isEnabled: $windowTwoEnabled,
                     startMinute: $windowTwoStart,
                     endMinute: $windowTwoEnd
@@ -92,15 +159,15 @@ struct ClockSettingsView: View {
                 Divider()
                     .overlay(accent.opacity(0.25))
 
-                Text("Fuera de estos horarios se muestra una pantalla negra. iOS no permite apagar y reactivar la pantalla desde una app.")
+                Text(AODLocalization.string("settings.scheduleHelp"))
                     .font(.system(size: 14, design: .rounded))
                     .foregroundStyle(.white.opacity(0.62))
 
-                Text("Para reducir luz y consumo, usa el brillo mínimo cómodo del iPhone. La app no cambia el brillo global.")
+                Text(AODLocalization.string("settings.brightnessHelp"))
                     .font(.system(size: 14, design: .rounded))
                     .foregroundStyle(.white.opacity(0.62))
 
-                Text("La temperatura usa tu ubicación aproximada y Open‑Meteo. Requiere permiso de ubicación y conexión a internet.")
+                Text(AODLocalization.string("weather.providerHelp"))
                     .font(.system(size: 13, design: .rounded))
                     .foregroundStyle(.white.opacity(0.46))
             }
@@ -112,6 +179,70 @@ struct ClockSettingsView: View {
         .statusBarHidden()
         .persistentSystemOverlays(.hidden)
         .preferredColorScheme(.dark)
+        .onAppear {
+            cityQuery = weather.selectedCity?.name ?? ""
+        }
+    }
+
+    private var temperatureStatus: String {
+        guard let temperature = weather.temperatureCelsius else { return weather.localizedMessage }
+        return String(
+            format: AODLocalization.string("weather.currentTemperature"),
+            locale: AODLocalization.locale,
+            arguments: [temperature]
+        )
+    }
+
+    private var citySearchControls: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 10) {
+                TextField(AODLocalization.string("weather.cityPlaceholder"), text: $cityQuery)
+                    .textFieldStyle(.roundedBorder)
+                    .textInputAutocapitalization(.words)
+                    .autocorrectionDisabled()
+                    .submitLabel(.search)
+                    .onSubmit(searchCities)
+
+                Button(action: searchCities) {
+                    if weather.isSearchingCities {
+                        ProgressView()
+                            .tint(accent)
+                    } else {
+                        Text(AODLocalization.string("weather.search"))
+                    }
+                }
+                .buttonStyle(.bordered)
+                .tint(accent)
+                .disabled(weather.isSearchingCities)
+            }
+
+            ForEach(weather.cityResults) { city in
+                Button {
+                    weather.selectCity(city)
+                    cityQuery = city.name
+                } label: {
+                    HStack {
+                        Text(city.displayName)
+                            .multilineTextAlignment(.leading)
+                        Spacer()
+                        if weather.selectedCity?.id == city.id {
+                            Image(systemName: "checkmark")
+                                .foregroundStyle(accent)
+                        }
+                    }
+                    .font(.system(size: 14, design: .rounded))
+                    .foregroundStyle(.white.opacity(0.78))
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+
+    private func searchCities() {
+        Task {
+            await weather.searchCities(matching: cityQuery)
+        }
     }
 
     @ViewBuilder
@@ -121,30 +252,30 @@ struct ClockSettingsView: View {
             Button {
                 weather.requestPermission()
             } label: {
-                Label("Permitir ubicación", systemImage: "location")
+                Label(AODLocalization.string("weather.allowLocation"), systemImage: "location")
             }
             .buttonStyle(.bordered)
             .tint(accent)
         case .denied:
             Button(action: openAppSettings) {
-                Label("Abrir Ajustes de iOS", systemImage: "gear")
+                Label(AODLocalization.string("weather.openSystemSettings"), systemImage: "gear")
             }
             .buttonStyle(.bordered)
             .tint(accent)
         case .restricted:
-            Label("Ubicación restringida por el sistema", systemImage: "location.slash")
+            Label(AODLocalization.string("weather.locationRestricted"), systemImage: "location.slash")
                 .font(.system(size: 13, design: .rounded))
                 .foregroundStyle(.white.opacity(0.5))
         case .authorizedAlways, .authorizedWhenInUse:
             Button {
                 weather.refresh()
             } label: {
-                Label("Actualizar temperatura", systemImage: "arrow.clockwise")
+                Label(AODLocalization.string("weather.refresh"), systemImage: "arrow.clockwise")
             }
             .buttonStyle(.bordered)
             .tint(accent)
         @unknown default:
-            Text("Estado de ubicación no disponible")
+            Text(AODLocalization.string("weather.locationUnknown"))
                 .font(.system(size: 13, design: .rounded))
                 .foregroundStyle(.white.opacity(0.5))
         }
@@ -166,12 +297,12 @@ private struct ScheduleIntervalEditor: View {
         VStack(alignment: .leading, spacing: 7) {
             Toggle(title, isOn: $isEnabled)
                 .font(.system(size: 16, weight: .medium, design: .rounded))
-                .tint(Color(red: 0.62, green: 0.08, blue: 0.055))
+                        .tint(Color(red: 0.62, green: 0.08, blue: 0.055))
 
             HStack(spacing: 12) {
-                timePicker(label: "Desde", minute: $startMinute)
+                timePicker(label: AODLocalization.string("schedule.start"), minute: $startMinute)
                 Spacer()
-                timePicker(label: "Hasta", minute: $endMinute)
+                timePicker(label: AODLocalization.string("schedule.end"), minute: $endMinute)
             }
             .disabled(!isEnabled)
             .opacity(isEnabled ? 1 : 0.45)
