@@ -1,31 +1,33 @@
 # AOD
 
-Reloj nocturno para iPhone, hecho con SwiftUI. Muestra la hora y la fecha en rojo tenue sobre negro, junto con la temperatura local y dos periodos configurables:
+[Euskara](README.md) · [English](README-en.md) · [Castellano](README-es.md)
+
+iPhonerako gau-mahaiko erlojua, SwiftUI-rekin egina. Ordua eta data gorri apal batean erakusten ditu hondo beltzean, tokiko tenperaturarekin eta konfiguratzeko bi ordutegirekin batera:
 
 - 02:30–04:00
 - 05:30–07:00
 
-Fuera de los periodos configurados, la app muestra negro puro. Mantiene desactivado el bloqueo automático mientras está abierta en primer plano; iOS no permite apagar la pantalla y volver a encenderla desde una app en un iPhone sin Always-On Display. Al activarse, puede bajar el brillo del sistema al mínimo y restaurar el nivel previo al salir; el rojo del reloj también tiene un control de intensidad independiente.
+Konfiguratutako ordutegietatik kanpo, aplikazioak pantaila guztiz beltza erakusten du. Aplikazioa lehen planoan irekita dagoen bitartean, pantaila automatikoki blokeatzea eragozten du; iOSek ez du uzten aplikazio batek pantaila itzali eta berriro pizten iPhoneak Always-On Display funtziorik ez badu. Erlojua aktibo dagoenean, sistemaren distira gutxienekora jaits dezake, eta aplikaziotik irtetean aurreko maila berrezarri; erlojuaren gorriaren intentsitatea bereizita doitu daiteke.
 
-## Abrir en Xcode
+## Xcode-n irekitzea
 
-1. Genera el proyecto: `xcodegen generate`
-2. Abre `AOD.xcodeproj`.
-3. Selecciona tu iPhone y un equipo de firma en **Signing & Capabilities**.
-4. Ejecuta la app. En **Ajustes > Tiempo y ubicación**, elige usar tu ubicación (solicita permiso al pulsar **Permitir ubicación**) o busca una ciudad manualmente. Si el permiso de ubicación ya se denegó, usa **Abrir Ajustes de iOS**.
+1. Sortu proiektua: `xcodegen generate`
+2. Ireki `AOD.xcodeproj`.
+3. Hautatu zure iPhonea eta sinadura-talde bat **Signing & Capabilities** atalean.
+4. Exekutatu aplikazioa. **Ezarpenak > Eguraldia eta kokapena** atalean, aukeratu zure kokapena erabiltzea (baimena **Baimendu kokapena** sakatzean eskatuko da) edo bilatu hiri bat eskuz. Kokapena erabiltzeko baimena lehenago ukatu baduzu, erabili **Ireki iOS-en ezarpenak**.
 
-El proyecto apunta a iOS 17 o posterior. La interfaz está disponible en español, euskera e inglés; puedes elegir uno de esos idiomas o seguir el idioma del sistema desde los ajustes de la app. La temperatura se obtiene de Open‑Meteo con coordenadas aproximadas (redondeadas a dos decimales); requiere conexión y permiso de ubicación o una ciudad elegida manualmente. El simulador utiliza la red y el proxy configurados en macOS.
+Proiektuak iOS 17 edo berriagoa behar du. Interfazea gaztelaniaz, euskaraz eta ingelesez dago; aukeratu hizkuntza bat aplikazioaren ezarpenetan, edo erabili sistemaren hizkuntza. Tenperatura Open-Meteotik lortzen da, gutxi gorabeherako koordenatuekin (bi dezimaletara biribilduta); Interneteko konexioa eta kokapen-baimena edo eskuz hautatutako hiri bat behar dira. Simulatzaileak macOS-en konfiguratutako sarea eta proxya erabiltzen ditu.
 
-El código de AOD está bajo la licencia [MIT](./LICENSE). Los datos meteorológicos de Open‑Meteo están sujetos a [CC BY 4.0](https://open-meteo.com/en/licence); la app incluye atribución y enlace en sus ajustes.
+AODren kodea [MIT lizentziapean](./LICENSE) dago. Open-Meteoren eguraldi-datuak [CC BY 4.0](https://open-meteo.com/en/licence) lizentziaren mende daude; aplikazioaren ezarpenetan datuen aitortza eta esteka agertzen dira.
 
-## Abrir al conectar el cargador
+## Kargagailua konektatzean irekitzea
 
-En **Atajos > Automatización personal**, crea una automatización para **Cargador > Se conecta** y añade la acción **Abrir app > AOD**. Si iOS pide confirmación, selecciona **Ejecutar inmediatamente**. La automatización no puede desbloquear el iPhone ni abrir la app si iOS exige autenticación.
+**Lasterbideak > Automatizazio pertsonala** atalean, sortu **Kargagailua > Konektatzen da** automatizazioa, eta gehitu **Ireki aplikazioa > AOD** ekintza. iOSek berrespena eskatzen badu, hautatu **Exekutatu berehala**. Automatizazioak ezin du iPhonea desblokeatu, ezta iOSek autentifikazioa eskatzen badu aplikazioa ireki ere.
 
-Cuando la app esté abierta, toca la pantalla negra para cambiar los horarios. En Ajustes puedes elegir reloj digital, analógico o ambos, bloquear la pantalla en horizontal o activar el giro automático, y usar **Probar** para ver el diseño fuera del horario. El botón de ajustes también aparece durante los tramos activos.
+Aplikazioa irekita dagoela, sakatu pantaila beltza ordutegiak aldatzeko. Ezarpenetan, erloju digitala, analogikoa edo biak aukera ditzakezu; pantaila horizontalean finkatu edo biraketa automatikoa gaitu; eta **Probatu** erabili diseinua ordutegitik kanpo ikusteko. Ezarpenen botoia ere agertzen da erloju aktibo dagoen tarteetan.
 
-## Pruebas
+## Probak
 
 `xcodebuild test -project AOD.xcodeproj -scheme AOD -destination 'platform=iOS Simulator,name=iPhone 17e'`
 
-Si ese simulador no está instalado, elige uno disponible en Xcode o usa `xcodebuild -showdestinations`.
+Simulatzaile hori instalatuta ez badago, aukeratu Xcode-n eskuragarri dagoen bat edo exekutatu `xcodebuild -showdestinations`.
