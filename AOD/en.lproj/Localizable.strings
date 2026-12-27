@@ -28,6 +28,7 @@
 "weather.privacyNote" = "Approximate location is used only to get your local temperature.";
 "weather.manualPrivacyNote" = "The selected city is used for weather; the app doesn’t access your iPhone’s location.";
 "weather.providerHelp" = "Weather data comes from Open-Meteo and requires an internet connection.";
+"weather.attribution" = "Weather data: Open-Meteo (CC BY 4.0)";
 "weather.cityPlaceholder" = "Search for a city";
 "weather.search" = "Search";
 "weather.allowLocation" = "Allow location";

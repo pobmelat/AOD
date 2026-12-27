@@ -202,6 +202,12 @@ struct ClockSettingsView: View {
                 Text(AODLocalization.string("weather.providerHelp"))
                     .font(.system(size: 13, design: .rounded))
                     .foregroundStyle(.white.opacity(0.46))
+
+                if let attributionURL = URL(string: "https://open-meteo.com/en/licence") {
+                    Link(AODLocalization.string("weather.attribution"), destination: attributionURL)
+                        .font(.system(size: 13, design: .rounded))
+                        .foregroundStyle(accent)
+                }
             }
             .padding(.horizontal, 32)
             .padding(.vertical, 22)

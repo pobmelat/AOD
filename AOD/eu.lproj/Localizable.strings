@@ -28,6 +28,7 @@
 "weather.privacyNote" = "Gutxi gorabeherako kokapena tokiko tenperatura ikusteko soilik erabiltzen da.";
 "weather.manualPrivacyNote" = "Aukeratutako hiria eguraldia kontsultatzeko erabiltzen da; aplikazioak ez du iPhonearen kokapena eskuratzen.";
 "weather.providerHelp" = "Eguraldi-datuak Open-Meteotik lortzen dira; Interneteko konexioa behar da.";
+"weather.attribution" = "Eguraldi-datuak: Open-Meteo (CC BY 4.0)";
 "weather.cityPlaceholder" = "Bilatu hiri bat";
 "weather.search" = "Bilatu";
 "weather.allowLocation" = "Baimendu kokapena";
