@@ -1,7 +1,7 @@
 "clockStyle.digital" = "Digital";
 "clockStyle.analog" = "Analog";
 "clockStyle.both" = "Both";
-"settings.title" = "AOD · Settings";
+"settings.title" = "gauOrdu · Settings";
 "settings.preview" = "Preview";
 "settings.done" = "Done";
 "settings.clockStyle" = "Clock style";
@@ -17,7 +17,7 @@
 "settings.scheduleHelp" = "The screen stays black outside these times. iOS apps can’t turn the display off and wake it again.";
 "settings.brightnessHelp" = "Red intensity only affects the clock and date; system brightness is restored on exit when that option is enabled.";
 "brightness.systemMinimum" = "Set iPhone brightness to minimum on launch";
-"brightness.systemHelp" = "While AOD is active, system brightness is set to minimum and restored to its previous level when you leave the app.";
+"brightness.systemHelp" = "While gauOrdu is active, system brightness is set to minimum and restored to its previous level when you leave the app.";
 "brightness.redIntensity" = "Red intensity";
 "brightness.redHelp" = "Adjust the clock and date color without changing iPhone brightness.";
 "weather.title" = "Weather and location";

@@ -1,4 +1,4 @@
-# AOD
+# gauOrdu
 
 [Euskara](README.md) · [English](README-en.md) · [Castellano](README-es.md)
 
@@ -18,11 +18,11 @@ Outside the configured time windows, the app displays a pure black screen. It pr
 
 The project targets iOS 17 or later. The interface is available in Spanish, Basque, and English; choose one of these languages or follow the system language in the app settings. The temperature comes from Open-Meteo using approximate coordinates (rounded to two decimal places); an internet connection and either location permission or a manually selected city are required. The simulator uses the network and proxy configured in macOS.
 
-AOD's code is licensed under the [MIT License](./LICENSE). Open-Meteo weather data is subject to [CC BY 4.0](https://open-meteo.com/en/licence); the app includes attribution and a link in its settings.
+gauOrdu's code is licensed under the [MIT License](./LICENSE). Open-Meteo weather data is subject to [CC BY 4.0](https://open-meteo.com/en/licence); the app includes attribution and a link in its settings.
 
 ## Open when the charger is connected
 
-In **Shortcuts > Personal Automation**, create an automation for **Charger > Is Connected** and add the **Open App > AOD** action. If iOS asks for confirmation, select **Run Immediately**. The automation cannot unlock your iPhone or open the app if iOS requires authentication.
+In **Shortcuts > Personal Automation**, create an automation for **Charger > Is Connected** and add the **Open App > gauOrdu** action. If iOS asks for confirmation, select **Run Immediately**. The automation cannot unlock your iPhone or open the app if iOS requires authentication.
 
 With the app open, tap the black screen to change the time windows. In Settings, you can choose a digital clock, an analog clock, or both; lock the screen in landscape or enable automatic rotation; and use **Preview** to see the design outside its scheduled hours. The settings button also appears during active periods.
 

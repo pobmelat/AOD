@@ -16,7 +16,7 @@ targets:
     info:
       path: AOD/Info.plist
       properties:
-        CFBundleDisplayName: AOD
+        CFBundleDisplayName: gauOrdu
         CFBundleLocalizations:
           - en
           - eu

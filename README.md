@@ -1,4 +1,4 @@
-# AOD
+# gauOrdu
 
 [Euskara](README.md) · [English](README-en.md) · [Castellano](README-es.md)
 
@@ -18,11 +18,11 @@ Konfiguratutako ordutegietatik kanpo, aplikazioak pantaila guztiz beltza erakust
 
 Proiektuak iOS 17 edo berriagoa behar du. Interfazea gaztelaniaz, euskaraz eta ingelesez dago; aukeratu hizkuntza bat aplikazioaren ezarpenetan, edo erabili sistemaren hizkuntza. Tenperatura Open-Meteotik lortzen da, gutxi gorabeherako koordenatuekin (bi dezimaletara biribilduta); Interneteko konexioa eta kokapen-baimena edo eskuz hautatutako hiri bat behar dira. Simulatzaileak macOS-en konfiguratutako sarea eta proxya erabiltzen ditu.
 
-AODren kodea [MIT lizentziapean](./LICENSE) dago. Open-Meteoren eguraldi-datuak [CC BY 4.0](https://open-meteo.com/en/licence) lizentziaren mende daude; aplikazioaren ezarpenetan datuen aitortza eta esteka agertzen dira.
+gauOrdu aplikazioaren kodea [MIT lizentziapean](./LICENSE) dago. Open-Meteoren eguraldi-datuak [CC BY 4.0](https://open-meteo.com/en/licence) lizentziaren mende daude; aplikazioaren ezarpenetan datuen aitortza eta esteka agertzen dira.
 
 ## Kargagailua konektatzean irekitzea
 
-**Lasterbideak > Automatizazio pertsonala** atalean, sortu **Kargagailua > Konektatzen da** automatizazioa, eta gehitu **Ireki aplikazioa > AOD** ekintza. iOSek berrespena eskatzen badu, hautatu **Exekutatu berehala**. Automatizazioak ezin du iPhonea desblokeatu, ezta iOSek autentifikazioa eskatzen badu aplikazioa ireki ere.
+**Lasterbideak > Automatizazio pertsonala** atalean, sortu **Kargagailua > Konektatzen da** automatizazioa, eta gehitu **Ireki aplikazioa > gauOrdu** ekintza. iOSek berrespena eskatzen badu, hautatu **Exekutatu berehala**. Automatizazioak ezin du iPhonea desblokeatu, ezta iOSek autentifikazioa eskatzen badu aplikazioa ireki ere.
 
 Aplikazioa irekita dagoela, sakatu pantaila beltza ordutegiak aldatzeko. Ezarpenetan, erloju digitala, analogikoa edo biak aukera ditzakezu; pantaila horizontalean finkatu edo biraketa automatikoa gaitu; eta **Probatu** erabili diseinua ordutegitik kanpo ikusteko. Ezarpenen botoia ere agertzen da erloju aktibo dagoen tarteetan.
 
