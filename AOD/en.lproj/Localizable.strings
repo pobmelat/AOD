@@ -15,7 +15,11 @@
 "language.english" = "English";
 "settings.previewHelp" = "Preview shows the clock at its actual size, even outside its schedule. Tap the gear to return to settings.";
 "settings.scheduleHelp" = "The screen stays black outside these times. iOS apps can’t turn the display off and wake it again.";
-"settings.brightnessHelp" = "For less light and power use, set your iPhone to a comfortable low brightness. The app doesn’t change system brightness.";
+"settings.brightnessHelp" = "Red intensity only affects the clock and date; system brightness is restored on exit when that option is enabled.";
+"brightness.systemMinimum" = "Set iPhone brightness to minimum on launch";
+"brightness.systemHelp" = "While AOD is active, system brightness is set to minimum and restored to its previous level when you leave the app.";
+"brightness.redIntensity" = "Red intensity";
+"brightness.redHelp" = "Adjust the clock and date color without changing iPhone brightness.";
 "weather.title" = "Weather and location";
 "weather.locationMode" = "Weather location";
 "weather.myLocation" = "My location";

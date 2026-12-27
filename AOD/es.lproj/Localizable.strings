@@ -15,7 +15,11 @@
 "language.english" = "English";
 "settings.previewHelp" = "Probar muestra el reloj a su tamaño real, aunque esté fuera del horario. Toca el engranaje para volver a los ajustes.";
 "settings.scheduleHelp" = "Fuera de estos horarios se muestra una pantalla negra. iOS no permite apagar y reactivar la pantalla desde una app.";
-"settings.brightnessHelp" = "Para reducir luz y consumo, usa el brillo mínimo cómodo del iPhone. La app no cambia el brillo global.";
+"settings.brightnessHelp" = "La intensidad del rojo solo afecta al reloj y la fecha; el brillo del sistema se restaura al salir si la opción está activada.";
+"brightness.systemMinimum" = "Bajar el brillo del iPhone al abrir";
+"brightness.systemHelp" = "Mientras AOD está activa, pone el brillo del sistema al mínimo y restaura el nivel anterior al salir de la app.";
+"brightness.redIntensity" = "Intensidad del rojo";
+"brightness.redHelp" = "Ajusta la intensidad del reloj y la fecha sin cambiar el brillo del iPhone.";
 "weather.title" = "Tiempo y ubicación";
 "weather.locationMode" = "Ubicación del tiempo";
 "weather.myLocation" = "Mi ubicación";

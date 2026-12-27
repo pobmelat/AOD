@@ -5,7 +5,7 @@ Reloj nocturno para iPhone, hecho con SwiftUI. Muestra la hora y la fecha en roj
 - 02:30–04:00
 - 05:30–07:00
 
-Fuera de los periodos configurados, la app muestra negro puro. Mantiene desactivado el bloqueo automático mientras está abierta en primer plano; iOS no permite apagar la pantalla y volver a encenderla desde una app en un iPhone sin Always-On Display.
+Fuera de los periodos configurados, la app muestra negro puro. Mantiene desactivado el bloqueo automático mientras está abierta en primer plano; iOS no permite apagar la pantalla y volver a encenderla desde una app en un iPhone sin Always-On Display. Al activarse, puede bajar el brillo del sistema al mínimo y restaurar el nivel previo al salir; el rojo del reloj también tiene un control de intensidad independiente.
 
 ## Abrir en Xcode
 

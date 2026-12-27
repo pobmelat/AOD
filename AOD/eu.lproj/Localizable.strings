@@ -15,7 +15,11 @@
 "language.english" = "English";
 "settings.previewHelp" = "Probak erlojua benetako tamainan erakusten du, ordutegitik kanpo egonda ere. Sakatu engranajea ezarpenetara itzultzeko.";
 "settings.scheduleHelp" = "Ordutegi hauetatik kanpo pantaila beltz geratzen da. iOS aplikazioek ezin dute pantaila itzali eta gero piztu.";
-"settings.brightnessHelp" = "Argia eta energia gutxitzeko, erabili iPhonearen distira eroso bezain txikia. Aplikazioak ez du sistemaren distira aldatzen.";
+"settings.brightnessHelp" = "Gorriaren intentsitateak erlojuari eta datari soilik eragiten die; aukera aktibatuta badago, sistemaren distira aplikaziotik irtetean berrezartzen da.";
+"brightness.systemMinimum" = "AOD irekitzean iPhonearen distira minimora jaitsi";
+"brightness.systemHelp" = "AOD aktibo dagoen bitartean, sistemaren distira minimora jaisten da eta aplikaziotik irtetean aurreko maila berrezartzen da.";
+"brightness.redIntensity" = "Gorriaren intentsitatea";
+"brightness.redHelp" = "Doitu erlojuaren eta dataren kolorea iPhonearen distira aldatu gabe.";
 "weather.title" = "Eguraldia eta kokapena";
 "weather.locationMode" = "Eguraldirako kokapena";
 "weather.myLocation" = "Nire kokapena";

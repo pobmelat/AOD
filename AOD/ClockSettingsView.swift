@@ -13,6 +13,8 @@ struct ClockSettingsView: View {
     @AppStorage("clockStyle") private var clockStyleRawValue = ClockStyle.digital.rawValue
     @AppStorage("autoRotation") private var autoRotation = false
     @AppStorage("appLanguage") private var appLanguage = "system"
+    @AppStorage("dimSystemBrightness") private var dimSystemBrightness = true
+    @AppStorage("redIntensity") private var redIntensity = 0.55
     @ObservedObject var weather: WeatherViewModel
     let onPreview: () -> Void
     @State private var cityQuery = ""
@@ -76,6 +78,36 @@ struct ClockSettingsView: View {
                 Text(AODLocalization.string("settings.previewHelp"))
                     .font(.system(size: 13, design: .rounded))
                     .foregroundStyle(.white.opacity(0.54))
+
+                VStack(alignment: .leading, spacing: 8) {
+                    Toggle(
+                        AODLocalization.string("brightness.systemMinimum"),
+                        isOn: $dimSystemBrightness
+                    )
+                    .font(.system(size: 15, weight: .medium, design: .rounded))
+                    .tint(accent)
+
+                    Text(AODLocalization.string("brightness.systemHelp"))
+                        .font(.system(size: 12, design: .rounded))
+                        .foregroundStyle(.white.opacity(0.45))
+
+                    HStack {
+                        Text(AODLocalization.string("brightness.redIntensity"))
+                            .font(.system(size: 15, weight: .medium, design: .rounded))
+                            .foregroundStyle(.white.opacity(0.72))
+                        Spacer()
+                        Text("\(Int(redIntensity * 100))%")
+                            .font(.system(size: 14, design: .rounded).monospacedDigit())
+                            .foregroundStyle(accent)
+                    }
+
+                    Slider(value: $redIntensity, in: 0.08...1)
+                        .tint(accent)
+
+                    Text(AODLocalization.string("brightness.redHelp"))
+                        .font(.system(size: 12, design: .rounded))
+                        .foregroundStyle(.white.opacity(0.45))
+                }
 
                 VStack(alignment: .leading, spacing: 8) {
                     Text(AODLocalization.string("orientation.title"))

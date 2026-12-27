@@ -66,3 +66,29 @@ enum OrientationController {
         }
     }
 }
+
+@MainActor
+enum NightBrightnessController {
+    private static var previousBrightness: CGFloat?
+    private static var screen: UIScreen?
+
+    static func dimActiveScreen() {
+        guard previousBrightness == nil,
+              let activeScene = UIApplication.shared.connectedScenes
+                .compactMap({ $0 as? UIWindowScene })
+                .first(where: { $0.activationState == .foregroundActive }) else {
+            return
+        }
+
+        screen = activeScene.screen
+        previousBrightness = activeScene.screen.brightness
+        activeScene.screen.brightness = 0
+    }
+
+    static func restoreBrightness() {
+        guard let previousBrightness else { return }
+        screen?.brightness = previousBrightness
+        self.previousBrightness = nil
+        screen = nil
+    }
+}

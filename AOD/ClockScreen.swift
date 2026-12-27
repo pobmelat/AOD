@@ -26,11 +26,15 @@ struct ClockScreen: View {
     @AppStorage("windowTwoStart") private var windowTwoStart = 330
     @AppStorage("windowTwoEnd") private var windowTwoEnd = 420
     @AppStorage("clockStyle") private var clockStyleRawValue = ClockStyle.digital.rawValue
+    @AppStorage("dimSystemBrightness") private var dimSystemBrightness = true
+    @AppStorage("redIntensity") private var redIntensity = 0.55
     @StateObject private var weather = WeatherViewModel()
     @State private var showingSettings = false
     @State private var isPreviewing = false
 
-    private let clockColor = Color(red: 0.62, green: 0.08, blue: 0.055)
+    private var clockColor: Color {
+        Color(red: 0.62, green: 0.08, blue: 0.055).opacity(redIntensity)
+    }
 
     var body: some View {
         GeometryReader { geometry in
@@ -66,11 +70,26 @@ struct ClockScreen: View {
         .onChange(of: scenePhase, initial: true) { _, phase in
             UIApplication.shared.isIdleTimerDisabled = phase == .active
             if phase == .active {
+                if dimSystemBrightness {
+                    NightBrightnessController.dimActiveScreen()
+                }
                 weather.refresh()
+            } else {
+                NightBrightnessController.restoreBrightness()
+            }
+        }
+        .onChange(of: dimSystemBrightness) { _, shouldDim in
+            if shouldDim && scenePhase == .active {
+                NightBrightnessController.dimActiveScreen()
+            } else {
+                NightBrightnessController.restoreBrightness()
             }
         }
         .onDisappear {
-            UIApplication.shared.isIdleTimerDisabled = false
+            if scenePhase != .active {
+                UIApplication.shared.isIdleTimerDisabled = false
+                NightBrightnessController.restoreBrightness()
+            }
         }
         .task {
             weather.refresh()
