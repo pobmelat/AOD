@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A0D0A0D0A0D0A0D0A0D0A001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A0D0A0D0A0D0A0D0A0D0A002 /* Assets.xcassets */; };
 		1E935EAF478D6F6257DB5E0D /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = F0792D777E4879FA16D3F0B1 /* Localizable.strings */; };
 		30312A625D6A5FFFB09FDD71 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 97100A5C3E7CF9606CB60333 /* InfoPlist.strings */; };
 		5550C5ED8393AF11CCDCBBBB /* ClockSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0CFF271822EA8BAB364BCC /* ClockSettingsView.swift */; };
@@ -45,6 +46,7 @@
 		D321EEABE1A4246FF28D75F1 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
 		E6F4A911C0136CD5B2758772 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		E7537428B99FA1BA23A92699 /* eu */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = eu; path = eu.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A0D0A0D0A0D0A0D0A0D0A002 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -66,6 +68,7 @@
 				0A0CFF271822EA8BAB364BCC /* ClockSettingsView.swift */,
 				D10E0F2FEC11E8C6643B0625 /* Info.plist */,
 				1339E2F7D610FAF017C9E71C /* WeatherViewModel.swift */,
+				A0D0A0D0A0D0A0D0A0D0A002 /* Assets.xcassets */,
 				97100A5C3E7CF9606CB60333 /* InfoPlist.strings */,
 				F0792D777E4879FA16D3F0B1 /* Localizable.strings */,
 			);
@@ -167,6 +170,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A0D0A0D0A0D0A0D0A0D0A001 /* Assets.xcassets in Resources */,
 				30312A625D6A5FFFB09FDD71 /* InfoPlist.strings in Resources */,
 				1E935EAF478D6F6257DB5E0D /* Localizable.strings in Resources */,
 			);
