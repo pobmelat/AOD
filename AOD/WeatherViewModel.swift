@@ -17,9 +17,39 @@ struct WeatherLocation: Decodable, Identifiable {
     }
 }
 
+struct WeatherForecast: Identifiable, Equatable {
+    let hour: Int
+    let temperatureCelsius: Int
+    let weatherCode: Int
+
+    var id: Int { hour }
+
+    var symbol: String {
+        switch weatherCode {
+        case 0:
+            "sun.max.fill"
+        case 1, 2:
+            "cloud.sun.fill"
+        case 3:
+            "cloud.fill"
+        case 45, 48:
+            "cloud.fog.fill"
+        case 51...67, 80...82:
+            "cloud.rain.fill"
+        case 71...77, 85...86:
+            "cloud.snow.fill"
+        case 95...99:
+            "cloud.bolt.rain.fill"
+        default:
+            "cloud.fill"
+        }
+    }
+}
+
 @MainActor
 final class WeatherViewModel: NSObject, ObservableObject, @preconcurrency CLLocationManagerDelegate {
     @Published private(set) var temperatureCelsius: Int?
+    @Published private(set) var forecasts: [WeatherForecast] = []
     @Published private(set) var message = "weather.unavailable"
     @Published private(set) var messageArgument: String?
     @Published private(set) var authorizationStatus: CLAuthorizationStatus = .notDetermined
@@ -194,8 +224,11 @@ final class WeatherViewModel: NSObject, ObservableObject, @preconcurrency CLLoca
                 URLQueryItem(name: "latitude", value: String(format: "%.2f", latitude)),
                 URLQueryItem(name: "longitude", value: String(format: "%.2f", longitude)),
                 URLQueryItem(name: "current", value: "temperature_2m"),
+                URLQueryItem(name: "hourly", value: "temperature_2m,weather_code"),
                 URLQueryItem(name: "temperature_unit", value: "celsius"),
-                URLQueryItem(name: "timezone", value: "auto")
+                URLQueryItem(name: "timezone", value: "auto"),
+                URLQueryItem(name: "past_days", value: "1"),
+                URLQueryItem(name: "forecast_days", value: "2")
             ]
             guard let url = components?.url else {
                 throw WeatherError.invalidURL
@@ -209,9 +242,11 @@ final class WeatherViewModel: NSObject, ObservableObject, @preconcurrency CLLoca
 
             let result = try JSONDecoder().decode(OpenMeteoResponse.self, from: data)
             temperatureCelsius = Int(result.current.temperature2M.rounded())
+            forecasts = result.forecasts(for: .now, timeZone: TimeZone(identifier: result.timezone) ?? .current)
             setMessage("weather.updated")
         } catch {
             temperatureCelsius = nil
+            forecasts = []
             setMessage("weather.fetchFailed")
         }
     }
@@ -243,14 +278,50 @@ private struct GeocodingResponse: Decodable {
     let results: [WeatherLocation]?
 }
 
-private struct OpenMeteoResponse: Decodable {
+struct OpenMeteoResponse: Decodable {
     let current: Current
+    let hourly: Hourly
+    let timezone: String
+
+    func forecasts(for date: Date, timeZone: TimeZone) -> [WeatherForecast] {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.timeZone = timeZone
+        formatter.dateFormat = "yyyy-MM-dd"
+        let today = formatter.string(from: date)
+
+        return [8, 16].compactMap { hour in
+            let target = String(format: "%@T%02d:00", today, hour)
+            guard let index = hourly.time.firstIndex(of: target),
+                  hourly.temperature2M.indices.contains(index),
+                  hourly.weatherCode.indices.contains(index) else {
+                return nil
+            }
+            return WeatherForecast(
+                hour: hour,
+                temperatureCelsius: Int(hourly.temperature2M[index].rounded()),
+                weatherCode: hourly.weatherCode[index]
+            )
+        }
+    }
 
     struct Current: Decodable {
         let temperature2M: Double
 
         enum CodingKeys: String, CodingKey {
             case temperature2M = "temperature_2m"
+        }
+    }
+
+    struct Hourly: Decodable {
+        let time: [String]
+        let temperature2M: [Double]
+        let weatherCode: [Int]
+
+        enum CodingKeys: String, CodingKey {
+            case time
+            case temperature2M = "temperature_2m"
+            case weatherCode = "weather_code"
         }
     }
 }

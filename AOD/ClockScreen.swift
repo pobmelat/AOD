@@ -29,7 +29,7 @@ struct ClockScreen: View {
     @AppStorage("dimSystemBrightness") private var dimSystemBrightness = true
     @AppStorage("redIntensity") private var redIntensity = 0.55
     @StateObject private var weather = WeatherViewModel()
-    @State private var showingSettings = false
+    @State private var showingSettings = true
     @State private var isPreviewing = false
 
     private var clockColor: Color {
@@ -51,7 +51,7 @@ struct ClockScreen: View {
                             .ignoresSafeArea()
                             .contentShape(Rectangle())
                             .onTapGesture {
-                                showingSettings = true
+                                presentSettings()
                             }
                     }
                 }
@@ -61,7 +61,14 @@ struct ClockScreen: View {
         .background(.black)
         .statusBarHidden()
         .persistentSystemOverlays(.hidden)
-        .fullScreenCover(isPresented: $showingSettings) {
+        .fullScreenCover(
+            isPresented: $showingSettings,
+            onDismiss: {
+                if dimSystemBrightness && scenePhase == .active {
+                    NightBrightnessController.dimActiveScreen()
+                }
+            }
+        ) {
             ClockSettingsView(weather: weather) {
                 isPreviewing = true
                 showingSettings = false
@@ -71,7 +78,7 @@ struct ClockScreen: View {
             UIApplication.shared.isIdleTimerDisabled = phase == .active
             if phase == .active {
                 if dimSystemBrightness {
-                    NightBrightnessController.dimActiveScreen()
+                    applyAppBrightness()
                 }
                 weather.refresh()
             } else {
@@ -80,7 +87,7 @@ struct ClockScreen: View {
         }
         .onChange(of: dimSystemBrightness) { _, shouldDim in
             if shouldDim && scenePhase == .active {
-                NightBrightnessController.dimActiveScreen()
+                applyAppBrightness()
             } else {
                 NightBrightnessController.restoreBrightness()
             }
@@ -115,6 +122,17 @@ struct ClockScreen: View {
         return windows
     }
 
+    private func presentSettings() {
+        if dimSystemBrightness {
+            NightBrightnessController.setBrightness(0.1)
+        }
+        showingSettings = true
+    }
+
+    private func applyAppBrightness() {
+        NightBrightnessController.setBrightness(showingSettings ? 0.1 : 0)
+    }
+
     private func clockFace(at date: Date, size: CGSize) -> some View {
         let dateStyle = Date.FormatStyle(
             date: .omitted,
@@ -124,7 +142,7 @@ struct ClockScreen: View {
         let style = ClockStyle(rawValue: clockStyleRawValue) ?? .digital
         let horizontalPadding = max(24, size.width * 0.055)
         let displayWidth = max(1, size.width - horizontalPadding * 2)
-        let headerFontSize = min(size.width * 0.026, size.height * 0.045)
+        let headerFontSize = min(size.width * 0.03, size.height * 0.05)
 
         return VStack(spacing: 0) {
             HStack(alignment: .center, spacing: 18) {
@@ -142,11 +160,13 @@ struct ClockScreen: View {
 
                 Spacer(minLength: 12)
 
-                weatherView
+                if size.width <= size.height {
+                    weatherView
+                }
 
                 Button {
                     isPreviewing = false
-                    showingSettings = true
+                    presentSettings()
                 } label: {
                     Image(systemName: "gearshape")
                         .font(.system(size: 22, weight: .regular))
@@ -159,8 +179,28 @@ struct ClockScreen: View {
             .font(.system(size: max(12, headerFontSize), weight: .regular, design: .rounded))
             .foregroundStyle(clockColor.opacity(0.82))
 
-            clockDisplay(style: style, date: date, dateStyle: dateStyle, size: size, displayWidth: displayWidth)
+            if size.width > size.height {
+                let clockWidth = displayWidth * 0.62
+                HStack(spacing: displayWidth * 0.035) {
+                    clockDisplay(
+                        style: style,
+                        date: date,
+                        dateStyle: dateStyle,
+                        size: CGSize(width: clockWidth, height: size.height * 0.72),
+                        displayWidth: clockWidth
+                    )
+                    .frame(width: clockWidth)
+                    .frame(maxHeight: .infinity)
+                    .offset(x: -displayWidth * 0.035)
+
+                    weatherForecastPanel(height: size.height * 0.72)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                clockDisplay(style: style, date: date, dateStyle: dateStyle, size: size, displayWidth: displayWidth)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
         }
         .padding(.horizontal, horizontalPadding)
         .padding(.vertical, max(14, size.height * 0.06))
@@ -176,7 +216,7 @@ struct ClockScreen: View {
         size: CGSize,
         displayWidth: CGFloat
     ) -> some View {
-        let dialSize = min(size.height * 0.68, displayWidth * 0.58)
+        let dialSize = min(size.height * 0.78, displayWidth * 0.66)
         let timeFontSize = min(size.height * 0.34, displayWidth * 0.19)
 
         switch style {
@@ -237,6 +277,68 @@ struct ClockScreen: View {
         .frame(maxWidth: 210, alignment: .trailing)
         .accessibilityElement(children: .combine)
     }
+
+    private func weatherForecastPanel(height: CGFloat) -> some View {
+        VStack(alignment: .leading, spacing: max(12, height * 0.06)) {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text(AODLocalization.string("weather.now"))
+                    .font(.system(size: max(11, height * 0.065), weight: .medium, design: .rounded))
+                    .foregroundStyle(clockColor.opacity(0.7))
+                Spacer(minLength: 0)
+                if let temperature = weather.temperatureCelsius {
+                    Text("\(temperature)°")
+                        .font(.system(size: max(30, height * 0.2), weight: .regular, design: .rounded).monospacedDigit())
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                } else {
+                    Text(weather.localizedMessage)
+                        .font(.system(size: max(11, height * 0.06), weight: .regular, design: .rounded))
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.7)
+                }
+            }
+
+            VStack(alignment: .leading, spacing: max(8, height * 0.035)) {
+                Text(AODLocalization.string("weather.todayForecast"))
+                    .font(.system(size: max(11, height * 0.065), weight: .medium, design: .rounded))
+                    .foregroundStyle(clockColor.opacity(0.7))
+
+                if weather.forecasts.isEmpty {
+                    Text(AODLocalization.string("weather.forecastUnavailable"))
+                        .font(.system(size: max(12, height * 0.065), weight: .regular, design: .rounded))
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.7)
+                } else {
+                    HStack(alignment: .top, spacing: 14) {
+                        ForEach(weather.forecasts) { forecast in
+                            VStack(spacing: max(5, height * 0.025)) {
+                                Text(String(format: "%02d:00", forecast.hour))
+                                    .font(.system(size: max(12, height * 0.08), weight: .medium, design: .rounded).monospacedDigit())
+                                Image(systemName: forecast.symbol)
+                                    .font(.system(size: max(17, height * 0.11), weight: .regular))
+                                    .symbolRenderingMode(.hierarchical)
+                                Text("\(forecast.temperatureCelsius)°")
+                                    .font(.system(size: max(16, height * 0.1), weight: .regular, design: .rounded).monospacedDigit())
+                            }
+                            .frame(maxWidth: .infinity)
+                            .accessibilityElement(children: .ignore)
+                            .accessibilityLabel(
+                                String(
+                                    format: AODLocalization.string("weather.forecastAccessibility"),
+                                    locale: AODLocalization.locale,
+                                    arguments: [String(format: "%02d:00", forecast.hour), forecast.temperatureCelsius]
+                                )
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        .fontDesign(.rounded)
+        .foregroundStyle(clockColor)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .contain)
+    }
 }
 
 private struct AnalogClockView: View {
@@ -257,7 +359,7 @@ private struct AnalogClockView: View {
             context.stroke(
                 Path(ellipseIn: faceRect),
                 with: .color(color.opacity(0.55)),
-                lineWidth: max(1.5, diameter * 0.006)
+                lineWidth: max(2, diameter * 0.008)
             )
 
             for tick in 0..<60 {
@@ -272,7 +374,7 @@ private struct AnalogClockView: View {
                     path,
                     with: .color(color.opacity(isHour ? 0.82 : 0.4)),
                     style: StrokeStyle(
-                        lineWidth: max(isHour ? 2 : 1, diameter * (isHour ? 0.008 : 0.004)),
+                        lineWidth: max(isHour ? 2.5 : 1.5, diameter * (isHour ? 0.011 : 0.006)),
                         lineCap: .round
                     )
                 )
@@ -288,7 +390,7 @@ private struct AnalogClockView: View {
                 center: center,
                 length: radius * 0.48,
                 angle: (hour + minute / 60) * .pi / 6 - .pi / 2,
-                width: max(3, diameter * 0.018),
+                width: max(3.5, diameter * 0.023),
                 color: color
             )
             strokeHand(
@@ -296,7 +398,7 @@ private struct AnalogClockView: View {
                 center: center,
                 length: radius * 0.7,
                 angle: (minute + second / 60) * .pi / 30 - .pi / 2,
-                width: max(2, diameter * 0.012),
+                width: max(2.5, diameter * 0.016),
                 color: color
             )
             strokeHand(
@@ -304,15 +406,15 @@ private struct AnalogClockView: View {
                 center: center,
                 length: radius * 0.76,
                 angle: second * .pi / 30 - .pi / 2,
-                width: max(1, diameter * 0.004),
+                width: max(1.2, diameter * 0.005),
                 color: color.opacity(0.45)
             )
 
             let centerDot = CGRect(
-                x: center.x - diameter * 0.025,
-                y: center.y - diameter * 0.025,
-                width: diameter * 0.05,
-                height: diameter * 0.05
+                x: center.x - diameter * 0.03,
+                y: center.y - diameter * 0.03,
+                width: diameter * 0.06,
+                height: diameter * 0.06
             )
             context.fill(Path(ellipseIn: centerDot), with: .color(color))
         }

@@ -4,10 +4,12 @@
 
 Reloj nocturno para iPhone, hecho con SwiftUI. Muestra la hora y la fecha en rojo tenue sobre negro, junto con la temperatura local y dos periodos configurables:
 
+En horizontal, coloca el reloj analógico, digital o ambos a la izquierda; a la derecha muestra la temperatura actual y la previsión meteorológica de hoy a las 08:00 y a las 16:00.
+
 - 02:30–04:00
 - 05:30–07:00
 
-Fuera de los periodos configurados, la app muestra negro puro. Mantiene desactivado el bloqueo automático mientras está abierta en primer plano; iOS no permite apagar la pantalla y volver a encenderla desde una app en un iPhone sin Always-On Display. Al activarse, puede bajar el brillo del sistema al mínimo y restaurar el nivel previo al salir; el rojo del reloj también tiene un control de intensidad independiente.
+Fuera de los periodos configurados, la app muestra negro puro. Mantiene desactivado el bloqueo automático mientras está abierta en primer plano; iOS no permite apagar la pantalla y volver a encenderla desde una app en un iPhone sin Always-On Display. Si se activa la opción, el reloj usa el brillo mínimo y los ajustes suben temporalmente al 10 %; al salir se restaura el nivel previo. El rojo del reloj también tiene un control de intensidad independiente.
 
 ## Abrir en Xcode
 
@@ -25,6 +27,12 @@ El código de gauOrdu está bajo la licencia [MIT](./LICENSE). Los datos meteoro
 En **Atajos > Automatización personal**, crea una automatización para **Cargador > Se conecta** y añade la acción **Abrir app > gauOrdu**. Si iOS pide confirmación, selecciona **Ejecutar inmediatamente**. La automatización no puede desbloquear el iPhone ni abrir la app si iOS exige autenticación.
 
 Cuando la app esté abierta, toca la pantalla negra para cambiar los horarios. En Ajustes puedes elegir reloj digital, analógico o ambos, bloquear la pantalla en horizontal o activar el giro automático, y usar **Probar** para ver el diseño fuera del horario. El botón de ajustes también aparece durante los tramos activos.
+
+## Automatizaciones de Concentración
+
+gauOrdu abre Ajustes al iniciarse; al pulsar **Eginda**, vuelve a la pantalla del reloj. **Eginda** no cambia el modo Concentración. iOS no permite que la app cambie Focus directamente: para activar Sleep, crea en **Atajos > Automatización** una automatización personal de tipo App que ejecute **Set Focus: Sleep** al abrir gauOrdu; puedes crear otra para ejecutar **Set Focus: Etxea/Home** al cerrar la app. Elige **Ejecutar inmediatamente**. Debes configurar las automatizaciones en cada dispositivo; la app no puede crearlas.
+
+Para llenar los selectores de atajos en un dispositivo, ejecuta allí un atajo auxiliar: **Get Shortcuts → Combine Text (New Lines) → gauOrdu: Actualizar lista de atajos de gauOrdu**, pasando el texto con los nombres. La lista se guarda solo en ese dispositivo. Probar un atajo manualmente abre Atajos; no crea una automatización y puede enviar gauOrdu a segundo plano.
 
 ## Pruebas
 

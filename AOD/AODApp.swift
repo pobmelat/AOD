@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import AppIntents
 
 @main
 struct AODApp: App {
@@ -11,6 +12,32 @@ struct AODApp: App {
             ClockScreen()
                 .preferredColorScheme(.dark)
                 .environment(\.locale, AODLocalization.locale(for: appLanguage))
+        }
+    }
+}
+
+struct ImportShortcutNamesIntent: AppIntent {
+    static let title: LocalizedStringResource = "Actualizar lista de atajos de gauOrdu"
+    static let description = IntentDescription("Guarda en gauOrdu los nombres de atajos enviados desde Atajos, uno por línea.")
+
+    @Parameter(title: "Nombres", description: "Un nombre de atajo por línea.")
+    var names: String
+
+    func perform() async throws -> some IntentResult {
+        UserDefaults.standard.set(names, forKey: "gauOrdu.shortcutNames")
+        return .result()
+    }
+}
+
+enum ShortcutNameList {
+    static func parse(_ text: String) -> [String] {
+        let names = text
+            .components(separatedBy: .newlines)
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
+
+        return Array(Set(names)).sorted {
+            $0.localizedStandardCompare($1) == .orderedAscending
         }
     }
 }
@@ -73,16 +100,21 @@ enum NightBrightnessController {
     private static var screen: UIScreen?
 
     static func dimActiveScreen() {
-        guard previousBrightness == nil,
-              let activeScene = UIApplication.shared.connectedScenes
+        setBrightness(0)
+    }
+
+    static func setBrightness(_ brightness: CGFloat) {
+        if previousBrightness == nil {
+            guard let activeScreen = UIApplication.shared.connectedScenes
                 .compactMap({ $0 as? UIWindowScene })
-                .first(where: { $0.activationState == .foregroundActive }) else {
-            return
+                .first(where: { $0.activationState == .foregroundActive })?.screen else {
+                return
+            }
+            screen = activeScreen
+            previousBrightness = activeScreen.brightness
         }
 
-        screen = activeScene.screen
-        previousBrightness = activeScene.screen.brightness
-        activeScene.screen.brightness = 0
+        screen?.brightness = min(max(brightness, 0), 1)
     }
 
     static func restoreBrightness() {

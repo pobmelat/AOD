@@ -4,6 +4,7 @@ import UIKit
 
 struct ClockSettingsView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
     @AppStorage("windowOneEnabled") private var windowOneEnabled = true
     @AppStorage("windowOneStart") private var windowOneStart = 150
     @AppStorage("windowOneEnd") private var windowOneEnd = 240
@@ -15,6 +16,9 @@ struct ClockSettingsView: View {
     @AppStorage("appLanguage") private var appLanguage = "system"
     @AppStorage("dimSystemBrightness") private var dimSystemBrightness = true
     @AppStorage("redIntensity") private var redIntensity = 0.55
+    @AppStorage("gauOrdu.shortcutNames") private var shortcutNamesText = ""
+    @AppStorage("gauOrdu.sleepShortcut") private var sleepShortcutName = ""
+    @AppStorage("gauOrdu.homeShortcut") private var homeShortcutName = ""
     @ObservedObject var weather: WeatherViewModel
     let onPreview: () -> Void
     @State private var cityQuery = ""
@@ -74,6 +78,8 @@ struct ClockSettingsView: View {
                     .pickerStyle(.segmented)
                     .tint(accent)
                 }
+
+                focusSettings
 
                 Text(AODLocalization.string("settings.previewHelp"))
                     .font(.system(size: 13, design: .rounded))
@@ -222,6 +228,113 @@ struct ClockSettingsView: View {
         }
     }
 
+    private var focusSettings: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(AODLocalization.string("focus.title"))
+                .font(.system(size: 15, weight: .medium, design: .rounded))
+                .foregroundStyle(.white.opacity(0.72))
+
+            FocusModeRow(
+                symbol: "moon.zzz.fill",
+                title: AODLocalization.string("focus.sleep"),
+                detail: AODLocalization.string("focus.onOpen"),
+                color: accent
+            )
+            FocusModeRow(
+                symbol: "house.fill",
+                title: AODLocalization.string("focus.home"),
+                detail: AODLocalization.string("focus.onClose"),
+                color: accent
+            )
+
+            Text(AODLocalization.string("focus.automationHelp"))
+                .font(.system(size: 12, design: .rounded))
+                .foregroundStyle(.white.opacity(0.48))
+
+            shortcutSelector(
+                title: AODLocalization.string("focus.sleepShortcut"),
+                selection: $sleepShortcutName
+            )
+            shortcutSelector(
+                title: AODLocalization.string("focus.homeShortcut"),
+                selection: $homeShortcutName
+            )
+
+            Text(AODLocalization.string("focus.shortcutTestHelp"))
+                .font(.system(size: 12, design: .rounded))
+                .foregroundStyle(.white.opacity(0.48))
+
+            if shortcutNames.isEmpty {
+                Text(AODLocalization.string("focus.shortcutListHelp"))
+                    .font(.system(size: 12, design: .rounded))
+                    .foregroundStyle(.white.opacity(0.48))
+            }
+
+            if let shortcutsURL = URL(string: "shortcuts://") {
+                Link(destination: shortcutsURL) {
+                    Label(AODLocalization.string("focus.openShortcuts"), systemImage: "arrow.up.forward.app")
+                }
+                .font(.system(size: 14, weight: .medium, design: .rounded))
+                .foregroundStyle(accent)
+            }
+        }
+    }
+
+    private var shortcutNames: [String] {
+        ShortcutNameList.parse(shortcutNamesText)
+    }
+
+    private func shortcutSelector(title: String, selection: Binding<String>) -> some View {
+        VStack(alignment: .leading, spacing: 7) {
+            Text(title)
+                .font(.system(size: 13, weight: .medium, design: .rounded))
+                .foregroundStyle(.white.opacity(0.72))
+
+            Picker(title, selection: selection) {
+                Text(AODLocalization.string("focus.shortcutSelect")).tag("")
+                if !selection.wrappedValue.isEmpty,
+                   !shortcutNames.contains(selection.wrappedValue) {
+                    Text(
+                        String(
+                            format: AODLocalization.string("focus.shortcutNotListed"),
+                            locale: AODLocalization.locale,
+                            arguments: [selection.wrappedValue]
+                        )
+                    )
+                        .tag(selection.wrappedValue)
+                }
+                ForEach(shortcutNames, id: \.self) { name in
+                    Text(name).tag(name)
+                }
+            }
+            .pickerStyle(.menu)
+            .tint(accent)
+
+            TextField(AODLocalization.string("focus.shortcutNamePlaceholder"), text: selection)
+                .textFieldStyle(.roundedBorder)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+
+            if let shortcutURL = shortcutURL(for: selection.wrappedValue) {
+                Link(destination: shortcutURL) {
+                    Label(AODLocalization.string("focus.testShortcut"), systemImage: "play.fill")
+                }
+                .font(.system(size: 13, weight: .medium, design: .rounded))
+                .foregroundStyle(accent)
+            }
+        }
+    }
+
+    private func shortcutURL(for name: String) -> URL? {
+        let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty else { return nil }
+        var components = URLComponents()
+        components.scheme = "shortcuts"
+        components.host = "run-shortcut"
+        components.queryItems = [URLQueryItem(name: "name", value: name)]
+        return components.url
+    }
+
     private var temperatureStatus: String {
         guard let temperature = weather.temperatureCelsius else { return weather.localizedMessage }
         return String(
@@ -322,6 +435,33 @@ struct ClockSettingsView: View {
     private func openAppSettings() {
         guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
         UIApplication.shared.open(url)
+    }
+}
+
+private struct FocusModeRow: View {
+    let symbol: String
+    let title: String
+    let detail: String
+    let color: Color
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: symbol)
+                .font(.system(size: 17, weight: .semibold))
+                .foregroundStyle(color)
+                .frame(width: 34, height: 34)
+                .background(color.opacity(0.12), in: RoundedRectangle(cornerRadius: 10))
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text(title)
+                    .font(.system(size: 14, weight: .medium, design: .rounded))
+                    .foregroundStyle(.white.opacity(0.78))
+                Text(detail)
+                    .font(.system(size: 12, design: .rounded))
+                    .foregroundStyle(.white.opacity(0.48))
+            }
+            Spacer(minLength: 0)
+        }
     }
 }
 
