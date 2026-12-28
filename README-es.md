@@ -2,14 +2,16 @@
 
 [Euskara](README.md) · [English](README-en.md) · [Castellano](README-es.md)
 
+<p align="center"><img src="AOD/Assets.xcassets/AppIcon.appiconset/gauOrduIcon.png" alt="Logotipo de gauOrdu" width="160"></p>
+
 Reloj nocturno para iPhone, hecho con SwiftUI. Muestra la hora y la fecha en rojo tenue sobre negro, junto con la temperatura local y dos periodos configurables:
 
-En horizontal, coloca el reloj analógico, digital o ambos a la izquierda; a la derecha muestra la temperatura actual y la previsión meteorológica de hoy a las 08:00 y a las 16:00.
+En horizontal, coloca el reloj analógico, digital o ambos a la izquierda; a la derecha muestra la temperatura actual y, si el servicio proporciona los datos, las previsiones de hoy a las 08:00 y a las 16:00.
 
 - 02:30–04:00
 - 05:30–07:00
 
-Fuera de los periodos configurados, la app muestra negro puro. Mantiene desactivado el bloqueo automático mientras está abierta en primer plano; iOS no permite apagar la pantalla y volver a encenderla desde una app en un iPhone sin Always-On Display. Si se activa la opción, el reloj usa el brillo mínimo y los ajustes suben temporalmente al 10 %; al salir se restaura el nivel previo. El rojo del reloj también tiene un control de intensidad independiente.
+gauOrdu abre Ajustes al iniciarse; **Eginda** los cierra. Fuera de los horarios, la vista del reloj queda negra; al tocarla se pueden abrir Ajustes, y **Probar** muestra el reloj fuera del horario. La app evita el bloqueo automático mientras está activa en primer plano; iOS no permite apagar la pantalla y volver a encenderla desde una app en un iPhone sin Always-On Display. Si se activa la opción, el reloj usa el brillo mínimo y los ajustes suben temporalmente al 10 %; al enviar la app a segundo plano se restaura el brillo previo. El rojo del reloj tiene un control de intensidad independiente.
 
 ## Abrir en Xcode
 
@@ -22,9 +24,9 @@ El proyecto apunta a iOS 17 o posterior. La interfaz está disponible en españo
 
 El código de gauOrdu está bajo la licencia [MIT](./LICENSE). Los datos meteorológicos de Open-Meteo están sujetos a [CC BY 4.0](https://open-meteo.com/en/licence); la app incluye atribución y enlace en sus ajustes.
 
-## Abrir al conectar el cargador
+## Opcional: abrir al conectar el cargador
 
-En **Atajos > Automatización personal**, crea una automatización para **Cargador > Se conecta** y añade la acción **Abrir app > gauOrdu**. Si iOS pide confirmación, selecciona **Ejecutar inmediatamente**. La automatización no puede desbloquear el iPhone ni abrir la app si iOS exige autenticación.
+gauOrdu no detecta la conexión del cargador ni se abre automáticamente por sí sola. Si quieres, configura en el iPhone una automatización personal en **Atajos > Automatización > Cargador > Se conecta** y añade la acción **Abrir app > gauOrdu**. Selecciona **Ejecutar inmediatamente** si aparece esa opción. iOS puede aplazar la apertura hasta que desbloquees el dispositivo; la automatización no desbloquea el iPhone.
 
 Cuando la app esté abierta, toca la pantalla negra para cambiar los horarios. En Ajustes puedes elegir reloj digital, analógico o ambos, bloquear la pantalla en horizontal o activar el giro automático, y usar **Probar** para ver el diseño fuera del horario. El botón de ajustes también aparece durante los tramos activos.
 

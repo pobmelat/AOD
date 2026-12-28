@@ -2,14 +2,16 @@
 
 [Euskara](README.md) · [English](README-en.md) · [Castellano](README-es.md)
 
+<p align="center"><img src="AOD/Assets.xcassets/AppIcon.appiconset/gauOrduIcon.png" alt="gauOrdu logo" width="160"></p>
+
 A nightstand clock for iPhone, built with SwiftUI. It displays the time and date in dim red on a black background, along with the local temperature and two configurable time windows:
 
-In landscape, it places the analog clock, digital clock, or both on the left, and the current temperature plus today's 08:00 and 16:00 weather forecasts on the right.
+In landscape, it places the analog clock, digital clock, or both on the left, and the current temperature plus today's 08:00 and 16:00 forecasts on the right when data is available.
 
 - 02:30–04:00
 - 05:30–07:00
 
-Outside the configured time windows, the app displays a pure black screen. It prevents auto-lock while open in the foreground; iOS does not let an app turn the screen off and back on for an iPhone without an Always-On Display. When enabled, system brightness is minimum on the clock screen and temporarily 10% in settings; the previous level is restored when you leave. The clock's red intensity has a separate control.
+gauOrdu opens to Settings; **Eginda** closes them. Outside the configured hours, the clock view is black; tap it to open Settings, or use **Preview** to show the clock outside its schedule. The app prevents auto-lock while active in the foreground; iOS does not let an app turn the screen off and back on for an iPhone without an Always-On Display. When enabled, system brightness is minimum on the clock screen and temporarily 10% in Settings; the previous level is restored when the app moves to the background. The clock's red intensity has a separate control.
 
 ## Open in Xcode
 
@@ -22,9 +24,9 @@ The project targets iOS 17 or later. The interface is available in Spanish, Basq
 
 gauOrdu's code is licensed under the [MIT License](./LICENSE). Open-Meteo weather data is subject to [CC BY 4.0](https://open-meteo.com/en/licence); the app includes attribution and a link in its settings.
 
-## Open when the charger is connected
+## Optional: open when the charger is connected
 
-In **Shortcuts > Personal Automation**, create an automation for **Charger > Is Connected** and add the **Open App > gauOrdu** action. If iOS asks for confirmation, select **Run Immediately**. The automation cannot unlock your iPhone or open the app if iOS requires authentication.
+gauOrdu does not detect charger connection or launch itself. If you want this behavior, configure a Personal Automation on the iPhone in **Shortcuts > Automation > Charger > Is Connected**, then add **Open App > gauOrdu**. Choose **Run Immediately** if that option is available. iOS may defer opening the app until you unlock the device; the automation cannot unlock your iPhone.
 
 With the app open, tap the black screen to change the time windows. In Settings, you can choose a digital clock, an analog clock, or both; lock the screen in landscape or enable automatic rotation; and use **Preview** to see the design outside its scheduled hours. The settings button also appears during active periods.
 

@@ -2,14 +2,16 @@
 
 [Euskara](README.md) · [English](README-en.md) · [Castellano](README-es.md)
 
+<p align="center"><img src="AOD/Assets.xcassets/AppIcon.appiconset/gauOrduIcon.png" alt="Logo de gauOrdu" width="160"></p>
+
 iPhonerako gau-mahaiko erlojua, SwiftUI-rekin egina. Ordua eta data gorri apal batean erakusten ditu hondo beltzean, tokiko tenperaturarekin eta konfiguratzeko bi ordutegirekin batera:
 
-Horizontalean, erloju analogikoa, digitala edo biak ezkerrean erakusten ditu, eta une honetako tenperatura zein eguneko 08:00 eta 16:00etako eguraldi-iragarpena eskuinean.
+Horizontalean, erloju analogikoa, digitala edo biak ezkerrean erakusten ditu; eskuinean, une honetako tenperatura eta, datuak eskuragarri badaude, eguneko 08:00 eta 16:00etako iragarpena.
 
 - 02:30–04:00
 - 05:30–07:00
 
-Konfiguratutako ordutegietatik kanpo, aplikazioak pantaila guztiz beltza erakusten du. Aplikazioa lehen planoan irekita dagoen bitartean, pantaila automatikoki blokeatzea eragozten du; iOSek ez du uzten aplikazio batek pantaila itzali eta berriro pizten iPhoneak Always-On Display funtziorik ez badu. Aukera aktibatuta, erlojuak gutxieneko distira erabiltzen du eta ezarpenek %10 aldi baterako; aplikaziotik irtetean aurreko maila berrezartzen da. Erlojuaren gorriaren intentsitatea bereizita doitu daiteke.
+GauOrdu irekitzean, Ezarpenak agertzen dira; **Eginda** botoiak itxi egiten ditu. Ordutegietatik kanpo, erlojuaren ikuspegia beltz geratzen da; pantaila beltza ukituta Ezarpenak ireki daitezke, eta **Probatu** aukerak erlojua ordutegitik kanpo erakusten du. Aplikazioa lehen planoan aktibo dagoen bitartean, pantaila automatikoki blokeatzea eragozten du; iOSek ez du uzten aplikazio batek pantaila itzali eta berriro pizten iPhoneak Always-On Display funtziorik ez badu. Aukera aktibatuta, erlojuak gutxieneko distira erabiltzen du eta ezarpenek %10 aldi baterako; aplikazioa atzeko planora eramatean aurreko distira berrezartzen da. Erlojuaren gorriaren intentsitatea bereizita doitu daiteke.
 
 ## Xcode-n irekitzea
 
@@ -22,9 +24,9 @@ Proiektuak iOS 17 edo berriagoa behar du. Interfazea gaztelaniaz, euskaraz eta i
 
 gauOrdu aplikazioaren kodea [MIT lizentziapean](./LICENSE) dago. Open-Meteoren eguraldi-datuak [CC BY 4.0](https://open-meteo.com/en/licence) lizentziaren mende daude; aplikazioaren ezarpenetan datuen aitortza eta esteka agertzen dira.
 
-## Kargagailua konektatzean irekitzea
+## Aukeran: kargagailua konektatzean irekitzea
 
-**Lasterbideak > Automatizazio pertsonala** atalean, sortu **Kargagailua > Konektatzen da** automatizazioa, eta gehitu **Ireki aplikazioa > gauOrdu** ekintza. iOSek berrespena eskatzen badu, hautatu **Exekutatu berehala**. Automatizazioak ezin du iPhonea desblokeatu, ezta iOSek autentifikazioa eskatzen badu aplikazioa ireki ere.
+gauOrdu-k ez du kargagailuaren konexioa hautematen eta ez da berez irekitzen. Nahi baduzu, konfiguratu iPhonean **Lasterbideak > Automatizazioa > Kargagailua > Konektatzen da** automatizazio pertsonala, eta gehitu **Ireki aplikazioa > gauOrdu** ekintza. Hautatu **Exekutatu berehala**, aukera hori agertzen bada. iOSek aplikazioa irekitzea atzera dezake gailua desblokeatu arte; automatizazio honek ez du iPhonea desblokeatzen.
 
 Aplikazioa irekita dagoela, sakatu pantaila beltza ordutegiak aldatzeko. Ezarpenetan, erloju digitala, analogikoa edo biak aukera ditzakezu; pantaila horizontalean finkatu edo biraketa automatikoa gaitu; eta **Probatu** erabili diseinua ordutegitik kanpo ikusteko. Ezarpenen botoia ere agertzen da erloju aktibo dagoen tarteetan.
 
